@@ -53,24 +53,21 @@ The final model explains ~82% of price variation and is typically within ~23% of
 
 ## Project structure
 
-mindmap
-  root((used-car-price-predictor))
-    data
-      raw_dataset
-      cleaned_dataset
-    notebooks
-      [01_eda.ipynb]
-    reports
-      [exported charts]
-    src
-      [main.py]
-      [car_price_model.pkl]
-      [model_columns.pkl]
-      [common_brands.pkl]
-    [Dockerfile]
-    [requirements.txt]
-    [README.md]
-
+```
+used-car-price-predictor/
+├── data/                  # raw + cleaned datasets
+├── notebooks/
+│   └── 01_eda.ipynb       # cleaning, EDA, feature engineering, model training
+├── reports/               # exported charts
+├── src/
+│   ├── main.py            # FastAPI application
+│   ├── car_price_model.pkl
+│   ├── model_columns.pkl
+│   └── common_brands.pkl
+├── Dockerfile
+├── requirements.txt
+└── README.md
+```
 ## Running locally
 
 ```bash
