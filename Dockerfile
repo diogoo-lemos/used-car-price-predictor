@@ -1,20 +1,16 @@
-# Start from an official lightweight Python image
-FROM python:3.11-slim
+FROM python:3.12-slim
 
-# Set the working directory inside the container
-WORKDIR /app
+RUN useradd -m -u 1000 user
+WORKDIR /home/user/app
 
-# Copy just the requirements file first (explained below)
-COPY requirements.txt .
-
-# Install dependencies
+COPY --chown=user requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Now copy the actual application code and model files
-COPY src/ .
+COPY --chown=user src/ .
 
-# Tell Docker which port our app will listen on
+USER user
+ENV HOME=/home/user PATH=/home/user/.local/bin:$PATH
+
 EXPOSE 8000
 
-# The command that runs when the container starts
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
