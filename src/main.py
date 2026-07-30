@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel
 from enum import Enum
 import joblib
@@ -54,7 +55,7 @@ class CarFeatures(BaseModel):
 
 @app.get("/")
 def read_root():
-    return {"message": "Used Car Price Predictor API is running"}
+    return RedirectResponse(url="/docs")
 
 
 @app.post("/predict")
